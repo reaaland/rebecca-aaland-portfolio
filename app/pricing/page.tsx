@@ -47,7 +47,7 @@ const websitePlans = [
     ],
   },
   {
-    title: "Small Business Website",
+    title: "Professional Website",
     price: "$2,500",
     text: "For a business with several services or more work to showcase. Dedicated pages give customers room to understand the offer and decide whether it fits.",
     details: [
@@ -66,7 +66,7 @@ const websitePlans = [
     text: "For a larger content structure or a specific feature that needs extra planning, integration, and testing. A smaller site can also fit here when its functionality is more involved.",
     details: [
       "Often more than 7 pages, or a smaller site with more complex requirements",
-      "The same design, foundational SEO, and local-search setup included with the Small Business Website",
+      "The same design, foundational SEO, and local-search setup included with the Professional Website",
       "Broader keyword and competitor review to guide a larger page structure when search visibility is part of the agreed project goals",
       "SEO planning for the agreed content architecture, internal linking, and structured data where appropriate",
       "Scoped features such as a multi-step inquiry flow or connection to an existing business tool",
@@ -102,7 +102,7 @@ const websiteScopeNotes = [
     details: [
       "Substantial copywriting, branding or logo design, photography, and paid image sourcing are quoted separately",
       "Domain registration, hosting, email, and paid third-party services are separate unless explicitly included in your quote",
-      "Each website package includes a defined Site Care period after launch: 3 months with Simple, 6 months with Small Business, and 12 months with Custom",
+      "Each website package includes a defined Site Care period after launch: 3 months with Simple, 6 months with Professional, and 12 months with Custom",
       "Included Site Care follows the standard plan scope: a monthly website check, brief written support, a short monthly summary, and up to 60 minutes of small updates; unused update time does not roll over",
       "After the included period, continuing Site Care is optional at $100/month and does not begin automatically without your agreement",
     ],

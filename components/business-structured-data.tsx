@@ -26,7 +26,7 @@ const businessStructuredData = {
         },
       ],
       description:
-        "Website design, website updates, and ongoing Site Care for small businesses and organizations in Rochester, Minnesota and beyond.",
+        "Professional web development, custom digital solutions, and technical support for businesses and organizations in Rochester, Minnesota and beyond.",
     },
     {
       "@type": "Person",

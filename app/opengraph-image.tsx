@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Web design · Updates · Site care
+            Web development · Digital solutions · Technical support
           </span>
           <span
             style={{

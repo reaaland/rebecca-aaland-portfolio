@@ -443,7 +443,7 @@ export default function Home() {
             </Link>
 
             <p>
-              I also run Aaland Web Design & Business Solutions, where I build, improve, and support websites for small businesses. That client work gives me ongoing production experience while this portfolio stays focused on my development career.
+              I also run Aaland Web Design & Business Solutions, where I build, improve, and support websites and digital systems for businesses and organizations. That client work gives me ongoing production experience while this portfolio stays focused on my development career.
             </p>
 
             <a

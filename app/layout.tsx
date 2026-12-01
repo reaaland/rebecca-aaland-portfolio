@@ -21,11 +21,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Web Design & Site Care | Rochester, MN",
+    default: "Web Development & Business Technology Solutions | Rochester, MN",
     template: "%s | Aaland Web Design & Business Solutions",
   },
   description:
-    "Website design, website updates, and ongoing Site Care for small businesses and organizations in Rochester, Minnesota and beyond.",
+    "Professional web development, custom digital solutions, and technical support for businesses and organizations in Rochester, Minnesota and beyond.",
   authors: [{ name: "Rebecca Aaland" }],
   creator: "Rebecca Aaland",
   metadataBase: new URL(SITE_URL),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aaland Web Design & Business Solutions",
     description:
-      "Website design, website updates, and ongoing Site Care for small businesses and organizations.",
+      "Professional web development, custom digital solutions, and technical support for businesses and organizations.",
     url: "/",
     siteName: "Aaland Web Design & Business Solutions",
     type: "website",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aaland Web Design & Business Solutions",
     description:
-      "Web design, website updates, and ongoing site care for small businesses.",
+      "Web development, custom digital solutions, and technical support for businesses and organizations.",
     images: ["/opengraph-image"],
   },
   icons: {

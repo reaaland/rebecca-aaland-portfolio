@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/site-metadata";
 export const metadata = createPageMetadata({
   title: "About",
   description:
-    "Meet Rebecca Aaland, the web designer, developer, and small-business owner behind Aaland Web Design & Business Solutions in Rochester, Minnesota.",
+    "Meet Rebecca Aaland, the web developer, writer, and business owner behind Aaland Web Design & Business Solutions in Rochester, Minnesota.",
   path: "/about",
 });
 
@@ -47,9 +47,11 @@ export default function AboutPage() {
               trust, communication, and clear expectations matter.
             </p>
             <p>
-              I now bring those habits into building and maintaining websites for
-              small businesses. My work includes custom client websites,
-              focused improvements, troubleshooting, and ongoing support.
+              I now bring those habits into developing digital solutions for businesses
+              and organizations. My work includes custom websites, secure client
+              portals, database integrations, focused improvements, and ongoing
+              technical support. My research and writing background also supports
+              clear documentation and communication.
             </p>
             <blockquote>
               My goal is not to sell the biggest project. It is to figure out
