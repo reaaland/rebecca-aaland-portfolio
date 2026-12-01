@@ -6,7 +6,7 @@ import { ContactForm } from "./contact-form";
 export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Contact Rebecca Aaland about website design, website updates, Site Care, or a job opportunity.",
+    "Contact Rebecca Aaland about web development, custom digital projects, technical support, or contract opportunities.",
   path: "/contact",
 });
 

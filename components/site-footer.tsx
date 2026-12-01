@@ -7,11 +7,11 @@ export function SiteFooter() {
         <strong>
           <span aria-hidden="true">[RA]</span> Aaland Web Design &amp; Business Solutions
         </strong>
-        <span>Web design · Website updates · Site Care</span>
+        <span>Web development · Digital solutions · Technical support</span>
       </div>
 
       <p>
-        Based in Rochester, Minnesota. Working with small businesses and organizations locally and beyond.
+        Based in Rochester, Minnesota. Working with businesses and organizations locally and nationwide.
       </p>
 
       <nav aria-label="Footer navigation">

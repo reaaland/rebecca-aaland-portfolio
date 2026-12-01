@@ -14,7 +14,7 @@ const careSections = [
   {
     label: "$100",
     title: "Monthly Site Care",
-    text: "For one small-business website. Each month includes a website check, a short written summary, and up to 60 minutes of small updates. The check and summary do not reduce your update allowance.",
+    text: "For one reviewed website. Each month includes a website check, a short written summary, and up to 60 minutes of small updates. The check and summary do not reduce your update allowance.",
     details: [
       "Check main pages, navigation, important links, and key pages on mobile",
       "Test the main contact or quote form, including delivery where access is available",
@@ -58,7 +58,7 @@ const careSections = [
   {
     label: "+",
     title: "Know what costs extra.",
-    text: "Larger work is quoted before it begins. The monthly plan covers routine care for a small-business website; custom applications, deeper search work, and more involved support need their own scope.",
+    text: "Larger work is quoted before it begins. The monthly plan covers routine care for a reviewed website; custom applications, deeper search work, and more involved support need their own scope.",
     details: [
       "New pages, redesigns, new integrations, and advanced functionality",
       "Substantial copywriting, photo sourcing, grant work, and larger content projects",
@@ -73,7 +73,7 @@ const careSections = [
     text: "Site Care is $100 per month, month to month. Cancel in writing before the next renewal to stop future billing. Your agreement confirms the start date and billing details.",
     details: [
       "One reviewed website per plan",
-      "New website packages include Site Care after launch: 3 months with Simple Website, 6 months with Small Business Website, and 12 months with Custom Business Website",
+      "New website packages include Site Care after launch: 3 months with Simple Website, 6 months with Professional Website, and 12 months with Custom Business Website",
       "When the included period ends, you can choose to continue month to month at $100 or switch to $75/hour as-needed support; paid Site Care does not begin automatically",
       "No extra-cost work begins without your approval",
       "Scheduled monthly checks; continuous monitoring, security management, and backup services are not included unless separately agreed",

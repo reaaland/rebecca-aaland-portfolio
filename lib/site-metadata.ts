@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.rebeccaiaaland.com";
 
 const SITE_NAME = "Aaland Web Design & Business Solutions";
 const SOCIAL_IMAGE_ALT =
-  "Aaland Web Design & Business Solutions — website design, website updates, and ongoing Site Care";
+  "Aaland Web Design & Business Solutions — professional web development, custom digital solutions, and technical support";
 
 type PageMetadataInput = {
   title: string;

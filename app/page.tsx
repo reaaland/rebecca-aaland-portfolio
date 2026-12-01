@@ -4,16 +4,16 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Web Design & Site Care in Rochester, MN",
+  title: "Web Development & Business Technology Solutions",
   description:
-    "Website design, website updates, and ongoing Site Care for small businesses in Rochester, Minnesota and beyond.",
+    "Professional web development, custom digital solutions, website improvements, and ongoing technical support for businesses and organizations.",
   path: "/",
 });
 
 const quickPaths = [
   {
     title: "I need a website",
-    text: "Custom, responsive websites for small businesses that need a clear, professional online home.",
+    text: "Custom, responsive websites for businesses and organizations that need a clear, professional digital presence.",
     href: "/services#new-websites",
     link: "Explore website builds",
     className: "quick-card-web",
@@ -38,7 +38,7 @@ const pricing = [
   {
     title: "Website Builds",
     price: "Starting at $1,500",
-    text: "From focused small-business sites to more involved custom builds, with a defined SEO foundation included in each tier.",
+    text: "From focused professional websites to more involved custom builds, with a defined SEO foundation included in each tier.",
   },
   {
     title: "As-needed Website Support",
@@ -67,14 +67,17 @@ export default function HomePage() {
             </p>
 
             <h1 id="hero-title">
-              Websites that work for your business.
-              <em> Support that keeps them working.</em>
+              Technology That Works for Your Business
+              <em> Thoughtfully designed. Technically sound.</em>
             </h1>
 
             <p className="hero-intro">
-              I build clear, professional websites for small businesses, improve
-              existing sites, and provide ongoing care. Get practical help
-              without having to manage the technology yourself.
+              Professional web development, custom digital solutions, and technical
+              services designed around your organization’s needs. From modern
+              websites and secure client portals to custom applications and ongoing
+              technical support, Aaland Web Design &amp; Business Solutions helps
+              businesses and organizations build, improve, and manage their digital
+              presence. Built to support your growth.
             </p>
 
             <div className="hero-actions">
@@ -107,8 +110,8 @@ export default function HomePage() {
               <h2 id="work-title">Built around real business needs.</h2>
             </div>
             <p>
-              My current client work includes two Rochester-area service
-              businesses, each with different goals, features, and technical needs.
+              Explore selected client websites built around distinct goals, features,
+              and technical requirements.
             </p>
           </div>
 
@@ -139,14 +142,14 @@ export default function HomePage() {
             </article>
 
             <article>
-              <span>Need something different?</span>
-              <h3>Start with the problem.</h3>
+              <span>Custom digital solutions</span>
+              <h3>Beyond the website.</h3>
               <p>
-                If you already have a site, I will look at what can be improved
-                before recommending a full rebuild.
+                Explore my technical experience with authentication, client portals,
+                database integrations, and business applications.
               </p>
-              <Link className="text-link" href="/contact">
-                Tell me what you need ↗
+              <Link className="text-link" href="/portfolio">
+                View technical portfolio ↗
               </Link>
             </article>
           </div>
@@ -154,12 +157,12 @@ export default function HomePage() {
 
         <section className="business-value-section shell" aria-labelledby="business-value-title" data-reveal>
           <div className="business-value-copy">
-            <p className="eyebrow">Practical web support</p>
-            <h2 id="business-value-title">Web help without making you manage the technology.</h2>
+            <p className="eyebrow">Business technology support</p>
+            <h2 id="business-value-title">Practical technology built around your goals.</h2>
             <p>
-              Some businesses need a new website. Others only need a few things
-              fixed, updated, or made easier for customers. I start with what is
-              already working and build from there.
+              Organizations have different needs: a new website, improvements to
+              existing systems, or a custom digital solution. I start with what
+              is already working and build from there.
             </p>
           </div>
 

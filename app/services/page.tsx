@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/site-metadata";
 export const metadata = createPageMetadata({
   title: "Services",
   description:
-    "Web design, Site Care, and as-needed website support for small businesses and organizations in Rochester, Minnesota and beyond.",
+    "Professional web development, website improvements, technical support, and custom digital solutions for businesses and organizations.",
   path: "/services",
 });
 
@@ -15,7 +15,7 @@ const serviceList = [
     id: "new-websites",
     number: "01",
     title: "New websites",
-    fit: "For a business that needs a professional website built around what customers need to know, trust, and do next.",
+    fit: "For businesses and organizations that need a professional website built around their goals and audiences.",
     includes: [
       "Responsive custom design and development",
       "Clear page and service organization",
@@ -43,7 +43,7 @@ const serviceList = [
     id: "site-care",
     number: "03",
     title: "Ongoing Site Care",
-    fit: "For businesses that want a reliable person to keep the website working well and handle routine updates after launch.",
+    fit: "For businesses and organizations that want reliable technical support and routine website updates after launch.",
     includes: [
       "$100/month for one reviewed website",
       "Monthly checks of key pages, links, mobile display, and the main inquiry form",
@@ -52,6 +52,20 @@ const serviceList = [
     ],
     href: "/site-care",
     cta: "Compare monthly and as-needed support",
+  },
+  {
+    id: "custom-development",
+    number: "04",
+    title: "Custom development & business technology",
+    fit: "For organizations and agencies that need development beyond a standard website. Projects are evaluated and quoted by scope.",
+    includes: [
+      "Custom web applications, secure client portals, and authentication",
+      "Database integrations, dashboards, and API-driven interfaces",
+      "Contract development and agency collaboration",
+      "Technical documentation and clear communication throughout the project",
+    ],
+    href: "/contact",
+    cta: "Discuss a custom project",
   },
 ] as const;
 
@@ -62,11 +76,11 @@ export default function ServicesPage() {
       <main className="business-main">
         <section className="page-hero shell" data-reveal>
           <p className="eyebrow">Services</p>
-          <h1>Choose the kind of practical support you actually need.</h1>
+          <h1>Web development and technical support built around your needs.</h1>
           <p>
-            Start with a new website, focused improvements to an existing site,
-            or ongoing care. Choose the level of help your website needs,
-            with scope and pricing agreed before work begins.
+            From professional websites and ongoing support to custom development,
+            I help businesses and organizations choose the right solution.
+            Scope and pricing are agreed before work begins.
           </p>
         </section>
 
