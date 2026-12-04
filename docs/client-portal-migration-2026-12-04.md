@@ -22,7 +22,7 @@ Production remains the existing Aaland website and portal, not a separate deploy
 ## Remaining operational gates
 - [ ] Create and securely retain a fresh post-cutover logical backup of the new Free project; keep the original pre-cutover dump. Test recovery in an isolated environment and verify off-site copies.
 - [ ] Confirm no current deployment, local environment, scheduled job, or integration still uses the original Pro project. Owner manually verified current Vercel variables; historical deployments and local copies may still reference it.
-- [x] Owner removed the original portal from the Pro organization on December 4. The organization project listing subsequently contained only Aaland Ledger and Mahaku staging; the new Free portal remained ACTIVE_HEALTHY. Direct lookup of the original returned permission denied after removal. Browser smoke test after retirement remains to be performed.
+- [x] Owner removed the original portal from the Pro organization on December 4. The organization project listing subsequently contained only Aaland Ledger and Mahaku staging; the new Free portal remained ACTIVE_HEALTHY. Direct lookup of the original returned permission denied after removal. Owner confirmed the live administrator dashboard opens after retirement on December 4; no pending access or service requests were visible.
 - [ ] Review billing separately; deletion does not settle existing invoices or necessarily cancel an organization subscription.
 - [ ] Confirm off-site database and Storage backup cadence and run a synthetic recovery before relying on it for client data.
 - [ ] Verify preview/local environments and Safari file opening as appropriate. Rejection path was covered by database tests; live rejection email not rerun.
