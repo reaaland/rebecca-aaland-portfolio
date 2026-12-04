@@ -3,7 +3,7 @@
 ## Scope and cutover
 Production remains the existing Aaland website and portal, not a separate deployment. The original Pro project served as the rollback source until the owner removed it on December 4, 2026. The retained pre-cutover dump is now the recovery source for the original database. The new business-owned Free project is the production target. Aaland Ledger, Mahaku and Woven Ties are outside this change. No new paid resources were requested or provisioned.
 
-- A dated local PostgreSQL 18.7 logical dump of the original portal was created and verified; restore and migration-history checks passed. Keep the original dump securely, and make a fresh logical backup of the new project as soon as possible after retirement (a fresh post-cutover dump has not been independently verified). Do not commit database dumps, secrets or client data.
+- A dated local PostgreSQL 18.7 logical dump of the original portal was created and verified; restore and migration-history checks passed. Keep the original dump securely. On December 4 the owner created a separate post-cutover logical backup, `aaland-client-portal-free-verified.dump`, using PostgreSQL 18.7. The PowerShell screenshot confirmed pg_dump exit code 0, pg_restore --list exit code 0 and a 481,051-byte file. This establishes archive creation and readable table of contents, not a full restore. Do not commit database dumps, secrets or client data.
 - The production Supabase URL and publishable key were manually updated in Vercel for all environments and the site redeployed. Live Auth and signed Storage requests confirmed the new project. Vercel connector access was unavailable, so independent inspection of all environment/deployment dependencies was not possible.
 - Administrator Auth ID and existing admin linkage were preserved. The primary email was corrected to the approved business address; Google identity and admin allow-list remained intact.
 - The production Site URL, redirect allow-list and Google OAuth callback were corrected. The original callback may be removed after retirement and dependency review.
@@ -20,7 +20,8 @@ Production remains the existing Aaland website and portal, not a separate deploy
 - Browser sign-out did not reliably clear one failed draft. Incognito enabled a fresh successful test. No application behavior changes were made during migration QA.
 
 ## Remaining operational gates
-- [ ] Create and securely retain a fresh post-cutover logical backup of the new Free project; keep the original pre-cutover dump. Test recovery in an isolated environment and verify off-site copies.
+- [x] Create a fresh post-cutover logical backup of the new Free project; retain the original pre-cutover dump separately. Archive creation and listing passed on December 4.
+- [ ] Securely retain both archives, verify encrypted off-site copies, and test recovery in an isolated environment.
 - [ ] Confirm no current deployment, local environment, scheduled job, or integration still uses the original Pro project. Owner manually verified current Vercel variables; historical deployments and local copies may still reference it.
 - [x] Owner removed the original portal from the Pro organization on December 4. The organization project listing subsequently contained only Aaland Ledger and Mahaku staging; the new Free portal remained ACTIVE_HEALTHY. Direct lookup of the original returned permission denied after removal. Owner confirmed the live administrator dashboard opens after retirement on December 4; no pending access or service requests were visible.
 - [ ] Review billing separately; deletion does not settle existing invoices or necessarily cancel an organization subscription.
