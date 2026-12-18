@@ -3124,7 +3124,7 @@ a {
 }
 
 
-@media (max-width: 760px) and (min-width: 681px) {
+@media (max-width: 940px) and (min-width: 681px) {
   .site-header {
     top: 8px;
     width: calc(100% - 16px);
