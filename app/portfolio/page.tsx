@@ -9,7 +9,7 @@ import { PortfolioHeader } from "@/components/portfolio-header";
 export const metadata: Metadata = {
   title: "Developer Portfolio | Rebecca Aaland",
   description:
-    "Rebecca Aaland's developer portfolio featuring frontend, web development, client website, product work, and writing samples.",
+    "Rebecca Aaland's developer portfolio featuring Woven Ties, a private memory-sharing platform, Aaland Ledger, and client websites for Minnlawn and Majerus Outdoor Services.",
   alternates: {
     canonical: "/portfolio",
   },
@@ -18,10 +18,30 @@ export const metadata: Metadata = {
 const projects = [
   {
     number: "01",
+    label: "Co-founder · Full-stack developer",
+    title: "Woven Ties",
+    summary:
+      "I built and launched a subscription platform where people can share photos and stories in private groups. I developed the invitation flow, membership controls, private photo access, and Stripe billing.",
+    proof: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Cloudflare Workers"],
+    href: "/work/woven-ties",
+    visual: "woven",
+  },
+  {
+    number: "02",
+    label: "Product design · Web application",
+    title: "Aaland Ledger",
+    summary:
+      "I built a dashboard for small service businesses that separates unpaid invoices from money received. Owners can see what remains after expenses and a reserve they choose.",
+    proof: ["Next.js", "React", "TypeScript", "Supabase", "Invoice tracking"],
+    href: "/work/aaland-ledger",
+    visual: "ledger",
+  },
+  {
+    number: "03",
     label: "Client website · Full rebuild",
     title: "Minnlawn Lawn & Landscape",
     summary:
-      "I rebuilt a real local service-business website beyond the limits of its original GoDaddy template, with clearer service paths, seasonal content, quote functionality, SEO, performance work, and launch support.",
+      "I replaced a GoDaddy template with a custom website that helps homeowners find seasonal services, read customer reviews, and request a quote.",
     testimonial: "“The site is now a powerful asset for my business.” — Yohan, Minnlawn",
     proof: [
       "Next.js",
@@ -37,42 +57,14 @@ const projects = [
     visual: "minnlawn",
   },
   {
-    number: "02",
-    label: "Skinstric internship",
-    title: "Skinstric",
+    number: "04",
+    label: "Client website · Design and development",
+    title: "Majerus Outdoor Services",
     summary:
-      "A responsive Next.js and TypeScript skin-analysis flow I implemented from supplied Figma designs, APIs, assets, and project requirements during a paid internship with Skinstric.",
-    proof: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "REST APIs",
-      "Camera API",
-      "Image upload",
-      "Responsive UI",
-      "Git & GitHub",
-    ],
-    href: "/work/skinstric",
-    visual: "skinstric",
-  },
-  {
-    number: "03",
-    label: "Frontend development project",
-    title: "Ultraverse NFT Marketplace",
-    summary:
-      "A responsive React marketplace I implemented from supplied designs, APIs, and requirements, with reusable components, routing, loading states, carousels, timers, sorting, and incremental loading.",
-    proof: [
-      "React",
-      "JavaScript",
-      "React Router",
-      "Axios",
-      "REST APIs",
-      "Responsive UI",
-      "Loading states",
-      "Vercel",
-    ],
-    href: "/work/ultraverse",
-    visual: "skinstric",
+      "I worked with the owner to organize concrete and seasonal services around the questions homeowners ask. Visitors can browse completed projects and request an estimate from their phone.",
+    proof: ["Responsive design", "Project gallery", "Local SEO", "Structured data", "Search Console"],
+    href: "/work/mos",
+    visual: "mos",
   },
 ] as const;
 
@@ -100,7 +92,7 @@ function Arrow() {
 
 function WebpageAssembler() {
   return (
-    <div className="hero-principles" aria-label="How I approach frontend work">
+    <div className="hero-principles" aria-label="How I approach development">
       <article>
         <span className="hero-principle-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -164,20 +156,19 @@ export default function Home() {
 
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow">
-              <span /> Frontend developer · React · Next.js · TypeScript
+              <span /> Full-stack developer · React · Next.js · TypeScript
             </p>
 
             <h1 id="hero-title">
-              I build thoughtful frontend experiences for{" "}
-              <em>real-world problems.</em>
+              I build websites and{" "}
+              <em>web applications.</em>
             </h1>
 
             <p className="hero-intro">
-              I am a frontend developer with experience building responsive web
-              applications, client websites, API-driven features, and production
-              projects from real requirements. My background in teaching and
-              business ownership also gives me a strong foundation in clear
-              communication, problem-solving, and learning new systems quickly.
+              I’m Rebecca Aaland, a full-stack developer and business owner.
+              I built Woven Ties from the first invitation flow through launch.
+              I also work directly with local businesses to help customers
+              find their services and request a quote.
             </p>
 
             <div className="hero-actions">
@@ -192,7 +183,7 @@ export default function Home() {
 
             <div className="hero-status" aria-label="Current availability">
               <span className="status-light" />
-              <p>Open to frontend, web development, and related technical opportunities.</p>
+              <p>Open to full-stack development, web design, and related technical opportunities.</p>
             </div>
           </div>
 
@@ -227,7 +218,7 @@ export default function Home() {
               </div>
 
               <p>
-                My experience spans frontend development, real client work, and
+                My experience spans software development, real client work, and
                 years of teaching. I bring both the technical skills to build
                 and the communication skills to understand what people actually
                 need.
@@ -237,11 +228,9 @@ export default function Home() {
             <div className="service-grid">
               <article>
                 <span>01</span>
-                <h3>Frontend development</h3>
+                <h3>Full-stack development</h3>
                 <p>
-                  Responsive React and Next.js interfaces, TypeScript,
-                  API-driven features, application states, forms, and careful
-                  implementation from designs or requirements.
+                  I build React and Next.js interfaces and connect them to PostgreSQL databases, authentication, and subscription billing.
                 </p>
               </article>
 
@@ -282,13 +271,11 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">02 / Selected work</p>
-              <h2 id="work-title">Real projects, real problem-solving.</h2>
+              <h2 id="work-title">Selected projects</h2>
             </div>
 
             <p>
-              These projects show client website work, paid implementation
-              work, and responsive
-              API-driven interfaces built from supplied requirements.
+              Two web applications I built and two websites I designed for Minnesota service businesses.
             </p>
           </div>
 
@@ -308,27 +295,30 @@ export default function Home() {
                     <span>REBECCA AALAND</span>
                   </div>
 
-                  {project.title === "Minnlawn Lawn & Landscape" ? (
+                  {project.visual === "minnlawn" ? (
                     <MinnlawnProjectVisual />
-                  ) : project.title === "Skinstric" ? (
-                    <div className="project-screenshot-frame">
-                      <Image
-                        src="/skinstric-homepage.png"
-                        alt="Skinstric internship homepage"
-                        width={1648}
-                        height={928}
-                        className="project-screenshot"
-                      />
+                  ) : project.visual === "ledger" ? (
+                    <div style={{ width: "100%", maxWidth: 390, background: "#f5faf6", color: "#143d36", borderRadius: 18, padding: "8%", fontVariantNumeric: "tabular-nums" }}>
+                      <small>Aaland Ledger · Sample figures</small>
+                      <div style={{ marginTop: 24 }}>Available after reserve</div>
+                      <div style={{ fontSize: "clamp(1.6rem, 4vw, 3rem)", fontWeight: 700 }}>$2,400</div>
+                      {[
+                        ["Collected", "$4,000"],
+                        ["Expenses", "−$1,000"],
+                        ["Reserve (20%)", "−$600"],
+                      ].map(([name, amount]) => (
+                        <div key={name} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", paddingTop: 12, marginTop: 12, borderTop: "1px solid #c3d6ce", gap: 6 }}>
+                          <span>{name}</span><b>{amount}</b>
+                        </div>
+                      ))}
+                    </div>
+                  ) : project.visual === "woven" ? (
+                    <div style={{ background: "#fff8ef", padding: "14% 9%", borderRadius: 18 }}>
+                      <Image src="/woven-ties-wordmark.svg" alt="" width={670} height={137} />
                     </div>
                   ) : (
                     <div className="project-screenshot-frame">
-                      <Image
-                        src="/ultraverse-homepage.png"
-                        alt="Ultraverse NFT marketplace Hot Collections page"
-                        width={1648}
-                        height={928}
-                        className="project-screenshot"
-                      />
+                      <Image src="/mos.png" alt="Majerus Outdoor Services homepage" width={2020} height={778} className="project-screenshot" />
                     </div>
                   )}
                 </div>
@@ -406,8 +396,8 @@ export default function Home() {
 
               <li>
                 <span>04</span>
-                <strong>Frontend developer</strong>
-                <p>Build responsive interfaces people can actually use.</p>
+                <strong>Full-stack developer</strong>
+                <p>Connect interfaces, data, payments, and deployment.</p>
               </li>
             </ol>
           </div>
@@ -465,7 +455,7 @@ export default function Home() {
         >
           <div className="shell contact-inner">
             <p className="eyebrow">
-              <span className="status-light" /> Open to frontend, web development,
+              <span className="status-light" /> Open to full-stack development, web design,
               and related technical opportunities
             </p>
 
