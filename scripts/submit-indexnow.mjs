@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 
-const SITE_URL = "https://www.rebeccaiaaland.com";
-const HOST = "www.rebeccaiaaland.com";
+const SITE_URL = "https://rebeccaiaaland.com";
+const HOST = "rebeccaiaaland.com";
 
 const keyFile = readdirSync("public").find((name) =>
+  name !== "build-id.txt" &&
   /^[A-Za-z0-9-]{8,128}\.txt$/.test(name),
 );
 
@@ -76,13 +77,21 @@ if (!sitemapResponse.ok) {
 
 const sitemapXml = await sitemapResponse.text();
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
-  (match) => match[1],
+  (match) => {
+    const url = new URL(match[1]);
+    if (![HOST, `www.${HOST}`].includes(url.host) || url.protocol !== "https:") {
+      throw new Error("Unexpected URL in production sitemap.");
+    }
+    return SITE_URL + url.pathname;
+  },
 );
 const sitemapSet = new Set(sitemapUrls);
 
-const sitewideChange = changedFiles.some(
+const sitewideChange = process.env.INDEXNOW_FULL === "true" || changedFiles.some(
   (file) =>
     file === "app/layout.tsx" ||
+    file === "app/sitemap.ts" ||
+    file === "scripts/submit-indexnow.mjs" ||
     file.startsWith("components/") ||
     file.startsWith("lib/"),
 );

@@ -34,3 +34,5 @@ next-env.d.ts
 
 # Supabase CLI state
 supabase/.temp/
+
+/public/build-id.txt

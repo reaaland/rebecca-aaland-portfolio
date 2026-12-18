@@ -1,0 +1,43 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: true
+
+jobs:
+  notify-indexnow:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for the published Cloudflare build
+        run: |
+          expected=$(printf '%s' "$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
+          for attempt in {1..60}; do
+            live=$(curl -fsS --max-time 5 "https://rebeccaiaaland.com/build-id.txt?check=$GITHUB_RUN_ID-$attempt" || true)
+            if [ "$live" = "$expected" ]; then
+              echo "Production matches this commit."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Production did not serve the expected build ID."
+          exit 1
+
+      - name: Notify IndexNow about public pages
+        env:
+          INDEXNOW_BEFORE_SHA: ${{ github.event.before }}
+          INDEXNOW_FULL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: node scripts/submit-indexnow.mjs
