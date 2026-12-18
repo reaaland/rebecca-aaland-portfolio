@@ -9,7 +9,7 @@ import { PortfolioHeader } from "@/components/portfolio-header";
 export const metadata: Metadata = {
   title: "Developer Portfolio | Rebecca Aaland",
   description:
-    "Rebecca Aaland's developer portfolio featuring Woven Ties, a private memory-sharing platform, and client websites for Minnlawn and Majerus Outdoor Services.",
+    "Rebecca Aaland's developer portfolio featuring Woven Ties, a private memory-sharing platform, Aaland Ledger, and client websites for Minnlawn and Majerus Outdoor Services.",
   alternates: {
     canonical: "/portfolio",
   },
@@ -28,6 +28,16 @@ const projects = [
   },
   {
     number: "02",
+    label: "Product design · Web application",
+    title: "Aaland Ledger",
+    summary:
+      "I built a dashboard for small service businesses that separates unpaid invoices from money received. Owners can see what remains after expenses and a reserve they choose.",
+    proof: ["Next.js", "React", "TypeScript", "Supabase", "Invoice tracking"],
+    href: "/work/aaland-ledger",
+    visual: "ledger",
+  },
+  {
+    number: "03",
     label: "Client website · Full rebuild",
     title: "Minnlawn Lawn & Landscape",
     summary:
@@ -47,7 +57,7 @@ const projects = [
     visual: "minnlawn",
   },
   {
-    number: "03",
+    number: "04",
     label: "Client website · Design and development",
     title: "Majerus Outdoor Services",
     summary:
@@ -265,7 +275,7 @@ export default function Home() {
             </div>
 
             <p>
-              Explore how I built a private space for shared memories and helped two Minnesota businesses bring their services online.
+              Two web applications I built and two websites I designed for Minnesota service businesses.
             </p>
           </div>
 
@@ -287,6 +297,21 @@ export default function Home() {
 
                   {project.visual === "minnlawn" ? (
                     <MinnlawnProjectVisual />
+                  ) : project.visual === "ledger" ? (
+                    <div style={{ width: "100%", maxWidth: 390, background: "#f5faf6", color: "#143d36", borderRadius: 18, padding: "8%", fontVariantNumeric: "tabular-nums" }}>
+                      <small>Aaland Ledger · Sample figures</small>
+                      <div style={{ marginTop: 24 }}>Available after reserve</div>
+                      <div style={{ fontSize: "clamp(1.6rem, 4vw, 3rem)", fontWeight: 700 }}>$2,400</div>
+                      {[
+                        ["Collected", "$4,000"],
+                        ["Expenses", "−$1,000"],
+                        ["Reserve (20%)", "−$600"],
+                      ].map(([name, amount]) => (
+                        <div key={name} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", paddingTop: 12, marginTop: 12, borderTop: "1px solid #c3d6ce", gap: 6 }}>
+                          <span>{name}</span><b>{amount}</b>
+                        </div>
+                      ))}
+                    </div>
                   ) : project.visual === "woven" ? (
                     <div style={{ background: "#fff8ef", padding: "14% 9%", borderRadius: 18 }}>
                       <Image src="/woven-ties-wordmark.svg" alt="" width={670} height={137} />

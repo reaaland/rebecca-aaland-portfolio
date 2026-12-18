@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "", ...serviceRoutes,
     "/work/minnlawn", "/work/mos", "/about", "/contact", "/privacy", "/terms",
-    "/portfolio", "/work/woven-ties",
+    "/portfolio", "/work/woven-ties", "/work/aaland-ledger",
     "/writing-samples", "/writing-samples/search-console-guide",
     "/writing-samples/google-indexing-seo", "/writing-samples/usb-c-hub-product",
   ];
