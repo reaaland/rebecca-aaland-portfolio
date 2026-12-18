@@ -1,6 +1,6 @@
 # Aaland Client Portal — Production Source of Truth
 
-Updated October 13, 2026.
+Updated December 4, 2026. See [migration and follow-up record](client-portal-migration-2026-12-04.md) for current verification and outstanding work.
 
 ## Purpose
 
@@ -26,8 +26,10 @@ a duplicate sales catalog.
 
 - Organization: Aaland Web Design & Business Solutions
 - Project: `aaland-client-portal`
-- Project ref: `lfqxfnncuygstugjpzbo`
+- Current production project ref: `dcutqdflxltmspuddegm`
+- Organization plan: Free
 - Region: East US (Ohio / `us-east-2`)
+- Previous Pro project: retired only after owner approval and verified backup; see migration record.
 - Data API: enabled
 - Automatically expose new tables: disabled
 - RLS: enabled on portal application tables
@@ -138,11 +140,10 @@ remain the server-side enforcement layer.
 
 Database protection:
 
-- Supabase organization plan: Pro.
-- Automatic daily physical database backups are enabled.
-- The current Pro retention window is seven days.
-- Point-in-Time Recovery is not required for the portal's current scale.
-- Restore database state from **Supabase → Database → Backups → Scheduled**.
+- Current organization plan: Free. Do not assume Pro scheduled backup retention or PITR.
+- Maintain dated encrypted logical PostgreSQL backups outside Supabase, at least weekly once clients are active and before destructive changes; increase cadence as usage warrants.
+- The December 4 migration used a verified local PostgreSQL dump. Maintain a separate private off-site copy and test restoration in an isolated project before relying on recovery.
+- Auth provider, redirect, hook, SMTP and deployment configuration must be documented and restored separately; secrets remain in secure stores.
 
 Private-file protection:
 
@@ -161,7 +162,7 @@ Private-file protection:
 
 Recovery procedure:
 
-1. Restore the database from the closest appropriate Supabase scheduled backup.
+1. Restore the database from the most appropriate verified logical backup into an isolated compatible project; verify schema, data, Auth and migration history before switching production.
 2. Identify any Storage objects that are missing from the restored/current
    `client-request-files` bucket.
 3. Restore the corresponding files from the latest appropriate dated Google
@@ -188,8 +189,12 @@ Initial backup hierarchy created October 13, 2026. The first dated folder is
 - `20261014132814_add_portal_access_approval_workflow`
 - `20261014133442_harden_portal_access_approval_workflow`
 
-A separate historical `noop_test_cleanup` migration exists remotely but did
-not introduce portal functionality.
+Additional tracked migrations:
+
+- `20261004205116_noop_test_cleanup` (historical no-op)
+- `20261204193225_restrict_rls_auto_enable_execution` (security hardening)
+
+All 13 remote migration entries are represented in repository migration files on the migration documentation branch.
 
 ## Search/privacy/security behavior
 
@@ -205,12 +210,12 @@ not introduce portal functionality.
 ## Vercel configuration required
 
 The existing `rebecca-aaland-portfolio` Vercel project must provide these
-public Supabase settings to Preview and Production:
+public Supabase settings to the intended Production, Preview and Development environments:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-These are browser-visible Supabase project settings, not service-role secrets.
+These are browser-visible Supabase project settings, not service-role secrets. Production now points to the new Free project; the owner manually verified the Vercel environment settings. Connector verification was unavailable. No Supabase privileged secret is required by the inspected portal code. Keep the existing website `RESEND_API_KEY` separate from the Supabase SMTP credential.
 
 ## Supabase Auth production configuration required
 
@@ -218,13 +223,11 @@ The canonical production redirect must be allowed:
 
 `https://www.rebeccaiaaland.com/portal/login`
 
-Preview/local redirect patterns should remain configured for testing.
+Preview/local redirect patterns should remain configured for testing. Canonical Site URL is `https://www.rebeccaiaaland.com`. Google OAuth must allow the current Supabase project callback. Authentication email uses dedicated Resend SMTP, sender `noreply@auth.rebeccaiaaland.com`, host `smtp.resend.com`, port 465, username `resend`; password is a restricted sending key stored only in Supabase.
 
-## Final pre-merge verification
+## Historical October pre-merge verification
 
-PR #8 remains draft and must not be merged without Rebecca's explicit approval.
-
-Verified on the current preview / hosted project:
+PR #8 is closed and merged. The following is historical evidence from the prior preview / hosted project, not a claim that every check was rerun on December 4. Current production verification is recorded in the migration record.
 
 1. Approved client Google sign-in succeeds.
 2. Approved client magic-link sign-in succeeds and returns to the portal.
@@ -257,7 +260,7 @@ Verified on the current preview / hosted project:
 17. Supabase Security Advisor was rerun after hardening the access workflow; no
     new schema/RLS or public SECURITY DEFINER findings remain.
 
-Remaining operational cleanup before relying on backups for real client files:
+Historical operational cleanup (old project only; superseded for the new project's empty Storage):
 
 - The six orphaned QA Storage objects must be copied to the first dated Google
   Drive backup folder (if retained as backup evidence) or removed through the
@@ -268,23 +271,20 @@ Remaining operational cleanup before relying on backups for real client files:
 - After any approved merge, run a production smoke test at
   `https://www.rebeccaiaaland.com/portal/login`.
 
-## Merge rule
+## Release rule
 
-Do not merge PR #8 until final QA passes. After final QA passes, obtain Rebecca's explicit approval before merging into the existing `main` branch. Vercel will then deploy the portal as part of
-the existing rebeccaiaaland.com application; no new repository, Vercel project,
-subdomain, or DNS change is required.
-
+Keep future behavior changes in reviewed PRs and obtain explicit owner approval before merging. Run production smoke tests after deployment. The December 4 migration documentation does not change application behavior.
 
 ## October 13 audit follow-through
 
-Implemented on PR #8; no merge or production website release:
+Originally implemented on PR #8 before its subsequent merge:
 
 - All five forms share validation, review, submission, optional attachments,
   primary-website defaults, and a selector for clients with multiple websites.
 - Recovery data (request UUID, fields, selected files) is committed to IndexedDB
   before the first request write. It is scoped to the signed-in user and request
   type. Same browser/device recovery is available for seven days; expiry is
-  checked on access. Successful submission and explicit sign-out clear it.
+  checked on access. Successful submission and explicit sign-out are intended to clear it; December 4 browser testing found a stale failed draft persisted despite sign-out attempts. See the follow-up list.
 - Retrying a lost request/Storage/metadata response uses the original UUID and
   deterministic attachment path. This retries whole files; it is not byte-level
   resumable transfer and does not restore files on a different device.
@@ -307,9 +307,7 @@ Hosted database: 21 transactional authorization assertions passed, including
 cross-client reads, writes, Storage paths, private notes/time, and inactive-client
 access under the same claims. Those original authorization fixtures were rolled
 back. A separate October 14 access-approval transaction also passed and was
-rolled back. The client/request database tables are currently clean, while six
-older orphaned QA file objects remain physically in private Storage pending
-authorized Storage cleanup. These tests exercise real database roles and RLS;
+rolled back. At the time of the historical audit, the client/request database tables were clean and six older QA objects were pending authorized Storage cleanup on the old project. The December 4 new-project cleanup verified zero objects. These tests exercise real database roles and RLS;
 they do not prove browser email delivery or file-byte recovery.
 
 Submission tests cover lost insert responses, failed upload, lost upload
@@ -327,7 +325,7 @@ Local lint and TypeScript/build checks passed; two existing image warnings
 outside the portal remain. Database advisor has no schema/RLS security findings;
 its existing unused password-flow warning remains.
 
-### Remaining release gates
+### Historical release gates (October; see December migration record for current status)
 
 - Fresh successful Vercel preview and CI for the latest commit.
 - Browser QA the new access-request form, administrator notification email,
@@ -363,13 +361,11 @@ can cascade through requests and metadata but does not constitute a Storage-file
 cleanup process: remove files through the Storage API under authorized admin
 access and verify cleanup separately. Do not delete directly from Storage SQL.
 
-Backup: Supabase Pro daily physical database backups are confirmed with a
-seven-day retention window. Back up `client-request-files` weekly to the private
+Backup: current Free plan requires maintained logical backups rather than reliance on historical Pro retention. Back up `client-request-files` weekly to the private
 business Google Drive hierarchy documented above, using a new dated folder for
 each run. A database backup alone must not be treated as a backup of uploaded
 file bytes. Restore a synthetic request plus file in an isolated environment
 before relying on the process.
 
 Notifications, integrated billing, and formal retention durations remain owner
-choices. No emails were sent, no paid resources were provisioned, and no client
-pricing or contract terms were changed during this work.
+choices. During the historical October audit, no emails were sent or paid resources provisioned. December 4 live QA sent test notifications and authentication emails; no additional paid resources were provisioned or client pricing/contract terms changed.
