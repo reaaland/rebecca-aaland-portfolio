@@ -83,6 +83,10 @@ export function PortfolioHeader() {
           Writing
         </Link>
 
+        <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
+          Portfolio
+        </Link>
+
         <Link href="/resume" onClick={() => setMenuOpen(false)}>
           Résumé
         </Link>

@@ -925,3 +925,23 @@
     padding-inline: 20px;
   }
 }
+
+@media (min-width: 941px) and (max-width: 1180px) {
+  .site-header .primary-nav {
+    gap: clamp(8px, calc(5vw - 32px), 24px);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 940px) {
+  .site-header .primary-nav-open {
+    max-height: calc(100dvh - 94px);
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 940px) {
+  .site-header .wordmark-name {
+    display: inline;
+  }
+}
