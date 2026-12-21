@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.rebeccaiaaland.com";
+export const SITE_URL = "https://rebeccaiaaland.com";
 
 const SITE_NAME = "Aaland Web Design & Business Solutions";
 const SOCIAL_IMAGE_ALT =
