@@ -4,7 +4,7 @@ import { MEASUREMENT_ID, gateAnalyticsNavigation, safeReferrer, shouldMeasure, s
 
 const disabledKey = `ga-disable-${MEASUREMENT_ID}`;
 
-function browserFixture(path = "/", hostname = "www.rebeccaiaaland.com") {
+function browserFixture(path = "/", hostname = "rebeccaiaaland.com") {
   const scripts = [];
   const browser = {
     location: { hostname, origin: `https://${hostname}`, href: `https://${hostname}${path}` },
@@ -26,7 +26,7 @@ test("portal, auth, unknown routes and preview hosts do not load analytics", () 
     assert.equal(scripts.length, 0);
     assert.equal(browser.dataLayer, undefined);
   }
-  for (const host of ["localhost", "rebecca-aaland-portfolio.vercel.app", "www.rebeccaiaaland.com.example.org"]) {
+  for (const host of ["localhost", "www.rebeccaiaaland.com", "rebeccaiaaland.com.example.org", "rebecca-aaland-portfolio.vercel.app", "www.rebeccaiaaland.com.example.org"]) {
     assert.equal(shouldMeasure(host, "/"), false);
   }
 });
@@ -41,7 +41,7 @@ test("public pages initialize the existing measurement ID once without manual pa
   assert.equal(commands.length, 2);
   assert.equal(commands[1][0], "config");
   assert.equal(commands[1][1], MEASUREMENT_ID);
-  assert.equal(commands[1][2].page_location, "https://www.rebeccaiaaland.com/contact");
+  assert.equal(commands[1][2].page_location, "https://rebeccaiaaland.com/contact");
   assert.equal(commands[1][2].page_referrer, "");
   assert.equal(commands[1][2].allow_google_signals, false);
   assert.equal(commands[1][2].allow_ad_personalization_signals, false);
@@ -74,8 +74,16 @@ test("Do Not Track and Global Privacy Control suppress both loading and re-enabl
 
 test("initial referrers omit private internal routes, credentials, queries and fragments", () => {
   assert.equal(safeReferrer("https://www.rebeccaiaaland.com/portal/requests/secret"), "");
-  assert.equal(safeReferrer("https://www.rebeccaiaaland.com/pricing?email=private#secret"), "https://www.rebeccaiaaland.com/pricing");
+  assert.equal(safeReferrer("https://www.rebeccaiaaland.com/pricing?email=private#secret"), "https://rebeccaiaaland.com/pricing");
+  assert.equal(safeReferrer("https://rebeccaiaaland.com/portal/login?code=secret"), "");
   assert.equal(safeReferrer("https://user:secret@example.com/private?email=private#secret"), "https://example.com");
   assert.equal(safeReferrer("javascript:alert(1)"), "");
   assert.equal(safeReferrer(""), "");
+});
+
+test("public portfolio case studies use the production host only", () => {
+  for (const path of ["/work/woven-ties", "/work/aaland-ledger"]) {
+    assert.equal(shouldMeasure("rebeccaiaaland.com", path), true);
+    assert.equal(shouldMeasure("www.rebeccaiaaland.com", path), false);
+  }
 });

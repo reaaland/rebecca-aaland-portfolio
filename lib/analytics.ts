@@ -1,10 +1,11 @@
 export const MEASUREMENT_ID = "G-NBPCCCC8M8";
 const DISABLED_KEY = `ga-disable-${MEASUREMENT_ID}` as const;
-const SITE_ORIGIN = "https://www.rebeccaiaaland.com";
+const SITE_HOST = "rebeccaiaaland.com";
+const SITE_ORIGIN = `https://${SITE_HOST}`;
 
 const publicPaths = new Set([
   "/", "/about", "/services", "/pricing", "/site-care", "/work",
-  "/work/minnlawn", "/work/mos", "/work/skinstric", "/work/summarist",
+  "/work/woven-ties", "/work/aaland-ledger", "/work/minnlawn", "/work/mos", "/work/skinstric", "/work/summarist",
   "/work/ultraverse", "/portfolio", "/resume", "/contact",
   "/contact/website", "/contact/site-care", "/contact/technical-writing",
   "/contact/grant-research", "/privacy", "/terms", "/writing-samples",
@@ -22,7 +23,7 @@ declare global {
 }
 
 export function shouldMeasure(hostname: string, pathname: string, optedOut = false) {
-  return !optedOut && hostname === "www.rebeccaiaaland.com" && publicPaths.has(pathname);
+  return !optedOut && hostname === SITE_HOST && publicPaths.has(pathname);
 }
 
 function optedOut(browser: Window) {
@@ -35,7 +36,7 @@ export function safeReferrer(value: string) {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" && url.protocol !== "http:") return "";
-    if (url.hostname === "rebeccaiaaland.com" || url.hostname === "www.rebeccaiaaland.com") {
+    if (url.hostname === SITE_HOST || url.hostname === "www.rebeccaiaaland.com") {
       return publicPaths.has(url.pathname) ? `${SITE_ORIGIN}${url.pathname}` : "";
     }
     return url.origin;
