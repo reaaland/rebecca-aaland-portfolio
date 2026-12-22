@@ -144,14 +144,14 @@ export default function HomePage() {
               <span>Custom digital solutions</span>
               <h3>Web applications</h3>
               <p>
-                See how I built a private membership platform and a dashboard
-                that separates unpaid invoices from money received.
+                See how I built a private membership platform and how I’m developing
+                a dashboard that tracks unpaid invoices and payments.
               </p>
               <Link className="text-link" href="/work/woven-ties">
                 Woven Ties membership platform ↗
               </Link>{" "}
               <Link className="text-link" href="/work/aaland-ledger">
-                Aaland Ledger project ↗
+                Aaland Ledger (in development) ↗
               </Link>
             </article>
           </div>

@@ -98,7 +98,7 @@ export default function WorkPage() {
           <h2>Interested in web applications?</h2>
           <p>
             See how I built private member access for Woven Ties and how I’m
-            developing an invoicing dashboard for Aaland Ledger.
+            developing Aaland Ledger, an invoicing dashboard still in testing.
           </p>
           <Link className="button button-dark" href="/portfolio">
             View developer portfolio ↗

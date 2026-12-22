@@ -29,7 +29,7 @@ const projects = [
     label: "Web application · In development",
     title: "Aaland Ledger",
     summary:
-      "I’m developing a dashboard that separates unpaid invoices from money received. Examples from my web design business show how expenses and a reserve affect available cash.",
+      "Aaland Ledger is still in development and isn’t available to customers yet. The dashboard uses fictional transactions to show how unpaid invoices, expenses and reserves affect cash flow.",
     proof: ["Next.js", "React", "TypeScript", "Supabase", "Invoice tracking"],
     href: "/work/aaland-ledger",
     visual: "ledger",
@@ -164,9 +164,9 @@ export default function Home() {
 
             <p className="hero-intro">
               I’m Rebecca Aaland, a full-stack developer and technical writer.
-              I built the membership and billing features for Woven Ties, an
-              invoicing dashboard for Aaland Ledger, and a private portal where
-              clients can submit requests and share files.
+              I built membership and billing features for Woven Ties and a private
+              portal where clients can submit requests and share files. I’m also
+              developing Aaland Ledger, an invoicing dashboard.
             </p>
 
             <div className="hero-actions">

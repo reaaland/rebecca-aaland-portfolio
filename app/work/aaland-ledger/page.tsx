@@ -4,9 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Aaland Ledger | Invoice & Cash Flow Dashboard",
+  title: "Aaland Ledger | Invoicing Dashboard in Development",
   description:
-    "See how Rebecca Aaland designed and built a web application that separates unpaid invoices from payments received and shows cash available after expenses.",
+    "Aaland Ledger is still in development. See how Rebecca Aaland uses fictional transactions to test an invoicing and cash flow dashboard.",
   path: "/work/aaland-ledger",
 });
 
@@ -20,10 +20,12 @@ export default function LedgerCaseStudy() {
             <p className="eyebrow">Web application · In development</p>
             <h1>Aaland Ledger</h1>
             <p className="case-lede">
-              A busy month can look great on paper while several clients still owe money.
-              I’m developing Aaland Ledger to answer a question I face in my own
-              business. How much of what I’ve collected is still available?
-              The examples in this project use Aaland Web Design &amp; Business Solutions.
+              <strong>Aaland Ledger is still in development and isn’t available to customers yet.</strong>
+            </p>
+            <p className="case-lede">
+              I’m building this dashboard to answer a question for business owners.
+              After expenses and reserves, how much of the money I’ve collected is available?
+              All figures shown here are fictional examples.
             </p>
             <div className="case-meta">
               <div><span>My role</span><strong>Product designer and developer</strong></div>

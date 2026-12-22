@@ -98,8 +98,8 @@ export default function ServicesPage() {
                   <>
                     {" "}See how I built{" "}
                     <Link className="underline underline-offset-4" href="/work/woven-ties">private member access for Woven Ties</Link>
-                    {" "}and an{" "}
-                    <Link className="underline underline-offset-4" href="/work/aaland-ledger">invoicing dashboard for Aaland Ledger</Link>.
+                    {" "}and how I’m developing the{" "}
+                    <Link className="underline underline-offset-4" href="/work/aaland-ledger">Aaland Ledger invoicing dashboard</Link>.
                   </>
                 )}
               </p>
