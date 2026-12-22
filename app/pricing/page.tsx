@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Pricing",
+  title: "Web Design Pricing & Site Care Plans",
   description:
-    "Starting prices for web design, Site Care, and as-needed website support, with clear SEO scope for each website tier.",
+    "Compare three website packages, the SEO work each includes and how long Site Care lasts after launch. See rates for monthly maintenance and occasional updates.",
   path: "/pricing",
 });
 

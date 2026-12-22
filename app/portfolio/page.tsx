@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ExperienceIntro } from "@/components/experience-intro";
@@ -6,14 +6,12 @@ import { MinnlawnProjectVisual } from "@/components/minnlawn-project-visual";
 import { SiteFooter } from "@/components/site-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
 
-export const metadata: Metadata = {
-  title: "Developer Portfolio | Rebecca Aaland",
+export const metadata = createPageMetadata({
+  title: "Rebecca Aaland | Full-Stack Developer Portfolio",
   description:
-    "Rebecca Aaland's developer portfolio featuring Woven Ties, a private memory-sharing platform, Aaland Ledger, and client websites for Minnlawn and Majerus Outdoor Services.",
-  alternates: {
-    canonical: "/portfolio",
-  },
-};
+    "Explore web applications and client websites built by Rebecca Aaland, including a subscription platform, an invoicing dashboard and two service websites.",
+  path: "/portfolio",
+});
 
 const projects = [
   {
@@ -28,10 +26,10 @@ const projects = [
   },
   {
     number: "02",
-    label: "Product design · Web application",
+    label: "Web application · In development",
     title: "Aaland Ledger",
     summary:
-      "I built a dashboard for small service businesses that separates unpaid invoices from money received. Owners can see what remains after expenses and a reserve they choose.",
+      "I’m developing a dashboard that separates unpaid invoices from money received. Examples from my web design business show how expenses and a reserve affect available cash.",
     proof: ["Next.js", "React", "TypeScript", "Supabase", "Invoice tracking"],
     href: "/work/aaland-ledger",
     visual: "ledger",
@@ -149,7 +147,7 @@ export default function Home() {
       <ExperienceIntro />
       <PortfolioHeader />
 
-      <main id="main-content">
+      <main id="main-content" className="developer-portfolio">
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-ambient hero-ambient-one" aria-hidden="true" />
           <div className="hero-ambient hero-ambient-two" aria-hidden="true" />
@@ -165,10 +163,10 @@ export default function Home() {
             </h1>
 
             <p className="hero-intro">
-              I’m Rebecca Aaland, a full-stack developer and business owner.
-              I built Woven Ties from the first invitation flow through launch.
-              I also work directly with local businesses to help customers
-              find their services and request a quote.
+              I’m Rebecca Aaland, a full-stack developer and technical writer.
+              I built the membership and billing features for Woven Ties, an
+              invoicing dashboard for Aaland Ledger, and a private portal where
+              clients can submit requests and share files.
             </p>
 
             <div className="hero-actions">
@@ -236,11 +234,11 @@ export default function Home() {
 
               <article>
                 <span>02</span>
-                <h3>Practical problem-solving</h3>
+                <h3>Testing and AI evaluation</h3>
                 <p>
-                  I have taken projects from idea to launch, worked through
-                  deployment and integration issues, and adapted existing
-                  systems when the original approach no longer fit the goal.
+                  I test permissions, reproduce bugs and verify fixes. In my
+                  work with DataAnnotation, I research AI-generated claims and
+                  check whether the cited sources support the answers.
                 </p>
               </article>
 

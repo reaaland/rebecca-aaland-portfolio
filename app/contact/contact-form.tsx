@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 
 const inquiryLabels = {
-  website: "Website project or updates",
+  website: "Website, portal or web application",
   care: "Site Care or as-needed support",
   role: "Job or contract opportunity",
   general: "General inquiry",
@@ -18,9 +18,9 @@ const inquiryDetails: Record<
 > = {
   website: {
     intro:
-      "For a new website, a refresh, or changes to a website you already have.",
-    messageLabel: "What would you like the website to do better?",
-    buttonLabel: "Send website inquiry ↗",
+      "For a new or existing website, client portal, dashboard or custom application.",
+    messageLabel: "Who will use it, and what should they be able to do?",
+    buttonLabel: "Send project inquiry ↗",
   },
   care: {
     intro:

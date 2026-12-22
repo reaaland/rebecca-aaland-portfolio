@@ -4,8 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Aaland Ledger | Product design and development",
-  description: "How Rebecca Aaland built an invoicing and cash flow dashboard for owner-operated service businesses.",
+  title: "Aaland Ledger | Invoice & Cash Flow Dashboard",
+  description:
+    "See how Rebecca Aaland designed and built a web application that separates unpaid invoices from payments received and shows cash available after expenses.",
   path: "/work/aaland-ledger",
 });
 
@@ -16,12 +17,13 @@ export default function LedgerCaseStudy() {
       <main id="main-content">
         <section className="case-hero">
           <div className="shell">
-            <p className="eyebrow">Product design · Web application</p>
+            <p className="eyebrow">Web application · In development</p>
             <h1>Aaland Ledger</h1>
             <p className="case-lede">
               A busy month can look great on paper while several clients still owe money.
-              I built Aaland Ledger to help small service business owners answer a
-              practical question. How much of what I’ve collected is still available?
+              I’m developing Aaland Ledger to answer a question I face in my own
+              business. How much of what I’ve collected is still available?
+              The examples in this project use Aaland Web Design &amp; Business Solutions.
             </p>
             <div className="case-meta">
               <div><span>My role</span><strong>Product designer and developer</strong></div>

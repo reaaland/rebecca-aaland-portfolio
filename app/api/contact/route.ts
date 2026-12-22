@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
 const inquiryLabels = {
-  website: "Website project or updates",
+  website: "Website, portal or web application",
   care: "Site Care or as-needed website support",
   role: "Job or contract opportunity",
   general: "General inquiry",

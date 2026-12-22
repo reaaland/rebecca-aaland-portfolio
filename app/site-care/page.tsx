@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Website Care — $100/month or $75/hour as needed",
+  title: "Website Maintenance & Hourly Support",
   description:
-    "Monthly website checks, up to 60 minutes of small updates, written support, and a short monthly summary for one website at $100/month, or occasional website help at $75/hour.",
+    "Compare monthly website maintenance with hourly help. Site Care includes checks of key pages, links and forms, a written summary and time for small updates.",
   path: "/site-care",
 });
 

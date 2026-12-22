@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Services",
+  title: "Web Development & Technical Support",
   description:
-    "Professional web development, website improvements, technical support, and custom digital solutions for businesses and organizations.",
+    "Explore website design, client portals, dashboards and ongoing website support. Rebecca Aaland also works with agencies on contract development.",
   path: "/services",
 });
 
@@ -56,8 +56,8 @@ const serviceList = [
   {
     id: "custom-development",
     number: "04",
-    title: "Custom development & business technology",
-    fit: "For organizations and agencies that need development beyond a standard website. Projects are evaluated and quoted by scope.",
+    title: "Custom web applications, portals & dashboards",
+    fit: "Do clients need to sign in to see their information? Does your team need a dashboard that brings records from several systems together? I quote custom development based on what the project needs.",
     includes: [
       "Custom web applications, secure client portals, and authentication",
       "Database integrations, dashboards, and API-driven interfaces",
@@ -78,9 +78,10 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1>Web development and technical support built around your needs.</h1>
           <p>
-            From professional websites and ongoing support to custom development,
-            I help businesses and organizations choose the right solution.
-            Scope and pricing are agreed before work begins.
+            I design websites, build client portals, and develop custom web
+            applications for businesses and organizations. I also work with
+            agencies that need a contract developer. We agree on scope and
+            pricing before work begins.
           </p>
         </section>
 
@@ -91,7 +92,17 @@ export default function ServicesPage() {
                 <span>{service.number}</span>
                 <h2>{service.title}</h2>
               </div>
-              <p className="service-fit">{service.fit}</p>
+              <p className="service-fit">
+                {service.fit}
+                {service.id === "custom-development" && (
+                  <>
+                    {" "}See how I built{" "}
+                    <Link className="underline underline-offset-4" href="/work/woven-ties">private member access for Woven Ties</Link>
+                    {" "}and an{" "}
+                    <Link className="underline underline-offset-4" href="/work/aaland-ledger">invoicing dashboard for Aaland Ledger</Link>.
+                  </>
+                )}
+              </p>
               <ul className="border-l border-[color:var(--line)] pl-8 max-[680px]:border-l-0 max-[680px]:pl-[18px]">
                 {service.includes.map((item) => (
                   <li key={item}>{item}</li>

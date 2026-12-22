@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "About",
+  title: "Rebecca Aaland, Web Designer & Developer",
   description:
-    "Meet Rebecca Aaland, the web developer, writer, and business owner behind Aaland Web Design & Business Solutions in Rochester, Minnesota.",
+    "Meet Rebecca Aaland, a Rochester, Minnesota web developer who draws on experience in teaching, technical writing and business ownership.",
   path: "/about",
 });
 
@@ -19,10 +19,10 @@ export default function AboutPage() {
           <p className="eyebrow">About Rebecca</p>
           <h1>I turn complicated needs into practical, understandable solutions.</h1>
           <p>
-            My background includes teaching, research and writing, running a
-            small business, and frontend development. Those experiences shaped
-            how I work now: understand the problem first, organize the
-            information, explain things clearly, and build only what actually helps.
+            I’m Rebecca Aaland, a web developer and technical writer based in
+            Rochester, Minnesota. I build websites and applications for
+            businesses and organizations, and I work with agencies on contract
+            projects.
           </p>
         </section>
 
@@ -47,11 +47,11 @@ export default function AboutPage() {
               trust, communication, and clear expectations matter.
             </p>
             <p>
-              I now bring those habits into developing digital solutions for businesses
-              and organizations. My work includes custom websites, secure client
-              portals, database integrations, focused improvements, and ongoing
-              technical support. My research and writing background also supports
-              clear documentation and communication.
+              I use those same skills when I test software and evaluate AI
+              responses. I check the source behind a claim, follow the steps a
+              user would take, and look for places where an instruction might
+              leave someone guessing. You can see that approach in my{" "}
+              <Link className="underline underline-offset-4" href="/writing-samples">writing samples</Link>.
             </p>
             <blockquote>
               My goal is not to sell the biggest project. It is to figure out

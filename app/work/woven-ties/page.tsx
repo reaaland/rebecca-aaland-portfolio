@@ -4,8 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Woven Ties | Full-stack development case study",
-  description: "How Rebecca Aaland built and launched Woven Ties, a private photo and story sharing platform with invitation-based spaces and subscription billing.",
+  title: "Woven Ties | Membership Platform Development",
+  description:
+    "See how Rebecca Aaland developed private groups, invitation flows, photo access controls and subscription billing for the Woven Ties web application.",
   path: "/work/woven-ties",
 });
 

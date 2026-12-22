@@ -4,32 +4,32 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Web Development & Business Technology Solutions",
+  title: "Web Design & Custom Web Development in Rochester, MN",
   description:
-    "Professional web development, custom digital solutions, website improvements, and ongoing technical support for businesses and organizations.",
+    "Rebecca Aaland builds websites, client portals and custom web applications for businesses and organizations in Rochester, Minnesota and beyond.",
   path: "/",
 });
 
 const quickPaths = [
   {
     title: "I need a website",
-    text: "Custom, responsive websites for businesses and organizations that need a clear, professional digital presence.",
+    text: "Plan a new site or redesign an existing one so visitors can find your services, compare options and get in touch.",
     href: "/services#new-websites",
-    link: "Explore website builds",
+    link: "See website plans",
     className: "quick-card-web",
   },
   {
-    title: "I need website updates",
-    text: "Focused improvements, content changes, mobile fixes, forms, new sections, and other practical updates.",
-    href: "/services#website-updates",
-    link: "Explore website updates",
+    title: "I need a portal or web app",
+    text: "Give clients a secure place to share files, or bring records and reporting together in a dashboard for your team.",
+    href: "/services#custom-development",
+    link: "See custom apps",
     className: "quick-card-web",
   },
   {
-    title: "I want ongoing Site Care",
-    text: "Reliable monthly support to keep a website updated, working well, and easier to maintain.",
+    title: "I need updates or support",
+    text: "Get help with a form, a content change or a mobile issue. Choose occasional updates or monthly Site Care.",
     href: "/site-care",
-    link: "Explore Site Care",
+    link: "Compare support options",
     className: "quick-card-web",
   },
 ] as const;
@@ -72,12 +72,11 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-intro">
-              Professional web development, custom digital solutions, and technical
-              services designed around your organization’s needs. From modern
-              websites and secure client portals to custom applications and ongoing
-              technical support, Aaland Web Design &amp; Business Solutions helps
-              businesses and organizations build, improve, and manage their digital
-              presence. Built to support your growth.
+              I’m Rebecca Aaland. I design websites and build custom web
+              applications for businesses, organizations, and agencies. Whether
+              your clients need a secure portal or your team needs a better way
+              to track requests, I can build it, document it, and support it
+              after launch.
             </p>
 
             <div className="hero-actions">
@@ -96,7 +95,7 @@ export default function HomePage() {
                 <h2>{item.title}</h2>
                 <p>{item.text}</p>
                 <Link className="text-link" href={item.href}>
-                  {item.link} ↗
+                  {item.link} ↗︎
                 </Link>
               </article>
             ))}
@@ -106,12 +105,12 @@ export default function HomePage() {
         <section className="work-section shell" aria-labelledby="work-title" data-reveal>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Selected client work</p>
-              <h2 id="work-title">Built around real business needs.</h2>
+              <p className="eyebrow">Selected projects</p>
+              <h2 id="work-title">Websites and applications in practice.</h2>
             </div>
             <p>
-              Explore selected client websites built around distinct goals, features,
-              and technical requirements.
+              See how businesses collect quote requests, manage access to
+              private information, and track payments.
             </p>
           </div>
 
@@ -124,7 +123,7 @@ export default function HomePage() {
                 Google review integration, search work, and launch support.
               </p>
               <Link className="text-link" href="/work/minnlawn">
-                View case study ↗
+                See the Minnlawn rebuild ↗
               </Link>
             </article>
 
@@ -137,19 +136,22 @@ export default function HomePage() {
                 SEO setup including Search Console.
               </p>
               <Link className="text-link" href="/work/mos">
-                View case study ↗
+                See the Majerus website ↗
               </Link>
             </article>
 
             <article>
               <span>Custom digital solutions</span>
-              <h3>Beyond the website.</h3>
+              <h3>Web applications</h3>
               <p>
-                Explore my technical experience with authentication, client portals,
-                database integrations, and business applications.
+                See how I built a private membership platform and a dashboard
+                that separates unpaid invoices from money received.
               </p>
-              <Link className="text-link" href="/portfolio">
-                View technical portfolio ↗
+              <Link className="text-link" href="/work/woven-ties">
+                Woven Ties membership platform ↗
+              </Link>{" "}
+              <Link className="text-link" href="/work/aaland-ledger">
+                Aaland Ledger project ↗
               </Link>
             </article>
           </div>
@@ -158,11 +160,13 @@ export default function HomePage() {
         <section className="business-value-section shell" aria-labelledby="business-value-title" data-reveal>
           <div className="business-value-copy">
             <p className="eyebrow">Business technology support</p>
-            <h2 id="business-value-title">Practical technology built around your goals.</h2>
+            <h2 id="business-value-title">Need a developer to work with your team?</h2>
             <p>
-              Organizations have different needs: a new website, improvements to
-              existing systems, or a custom digital solution. I start with what
-              is already working and build from there.
+              I work with agencies and internal teams on contract development,
+              database integrations, and technical documentation. Explore my{" "}
+              <Link className="underline underline-offset-4" href="/portfolio">developer portfolio</Link>
+              {" "}or read my{" "}
+              <Link className="underline underline-offset-4" href="/writing-samples#technical-writing">technical writing samples</Link>.
             </p>
           </div>
 
@@ -195,11 +199,11 @@ export default function HomePage() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Pricing at a glance</p>
-                <h2 id="pricing-title">Know the starting point before you reach out.</h2>
+                <h2 id="pricing-title">Website pricing and support options.</h2>
               </div>
               <p>
-                Clear starting prices make it easier to decide whether a project
-                fits your budget before we spend time discussing the details.
+                These rates cover websites and routine support. I quote custom
+                applications, portals, and agency projects separately based on scope.
               </p>
             </div>
 
@@ -223,11 +227,11 @@ export default function HomePage() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">How it works</p>
-              <h2 id="business-process-title">A clear path from “something needs to change” to a finished update.</h2>
+              <h2 id="business-process-title">How we’ll plan your project.</h2>
             </div>
             <p>
               You do not need to diagnose the technical problem before reaching
-              out. Tell me what you want the website to do better, and I will
+              out. Tell me what your team or customers need to do, and I will
               help sort out the practical next step.
             </p>
           </div>
@@ -236,12 +240,12 @@ export default function HomePage() {
             <article>
               <span>01</span>
               <h3>Send what you know</h3>
-              <p>Share the website, the problem, the change you want, and any deadline that matters.</p>
+              <p>Share the task, who needs to do it, what gets in the way, and any deadline that matters.</p>
             </article>
             <article>
               <span>02</span>
-              <h3>I review the best path</h3>
-              <p>I look at what can be improved before recommending a larger project than you need.</p>
+              <h3>I review the options</h3>
+              <p>I’ll identify what we can reuse, what needs to change, and where custom development would help.</p>
             </article>
             <article>
               <span>03</span>
@@ -255,8 +259,8 @@ export default function HomePage() {
           <p className="eyebrow">Simple next step</p>
           <h2>Tell me what you need to work better.</h2>
           <p>
-            You do not need to know the technical solution first. Start with the
-            website, the problem, or the change you need.
+            Send a project brief, describe a workflow, or share a link to a page
+            that needs attention. A few sentences are enough to start.
           </p>
           <Link className="button button-dark" href="/contact">
             Contact Rebecca ↗

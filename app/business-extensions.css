@@ -945,3 +945,40 @@
     display: inline;
   }
 }
+
+.site-header .wordmark-name {
+  color: var(--text);
+}
+
+#custom-development {
+  scroll-margin-top: 110px;
+}
+
+.business-choice-grid article {
+  display: flex;
+  flex-direction: column;
+}
+
+.business-choice-grid .text-link {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+@media (max-width: 680px) {
+  .developer-portfolio {
+    overflow-x: clip;
+  }
+
+  .developer-portfolio .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .developer-portfolio .hero-copy {
+    padding-inline: 20px;
+  }
+
+  .developer-portfolio .hero h1 {
+    font-size: clamp(2rem, 9vw, 3.6rem);
+    overflow-wrap: anywhere;
+  }
+}

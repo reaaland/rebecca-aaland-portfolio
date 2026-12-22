@@ -4,9 +4,9 @@ import { PortfolioHeader } from "@/components/portfolio-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Writing Samples | Technical & Grant Writing",
+  title: "Technical Writing & Documentation Samples",
   description:
-    "Technical writing, SEO content, product content, grant-writing samples, and earlier published reporting by Rebecca Aaland.",
+    "Read Rebecca Aaland’s Search Console guide, article on Google indexing and sample product page, along with grant writing samples and published reporting.",
   path: "/writing-samples",
 });
 

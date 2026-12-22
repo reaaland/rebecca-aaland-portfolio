@@ -20,7 +20,7 @@ export function createPageMetadata({
   const socialTitle = `${title} | ${SITE_NAME}`;
 
   return {
-    title,
+    title: { absolute: title.includes("Rebecca Aaland") ? title : `${title} | Aaland` },
     description,
     alternates: {
       canonical: path,

@@ -26,7 +26,7 @@ const businessStructuredData = {
         },
       ],
       description:
-        "Professional web development, custom digital solutions, and technical support for businesses and organizations in Rochester, Minnesota and beyond.",
+        "Website design, custom web applications, client portals and technical support for businesses, organizations and agencies in Rochester, Minnesota and beyond.",
     },
     {
       "@type": "Person",

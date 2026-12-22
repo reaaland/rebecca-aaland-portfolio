@@ -5,9 +5,9 @@ import { SiteHeader } from "@/components/site-header";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Client Work",
+  title: "Website Design & Redesign Case Studies",
   description:
-    "Selected professional website work by Aaland Web Design & Business Solutions, including Minnlawn Lawn & Landscape and Majerus Outdoor Services.",
+    "See how Rebecca Aaland built a new website for Majerus Outdoor Services and redesigned Minnlawn’s site to help customers find services and request quotes.",
   path: "/work",
 });
 

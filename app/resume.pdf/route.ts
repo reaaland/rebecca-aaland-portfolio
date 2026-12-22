@@ -1,3 +1,5 @@
+import { education, experience, projects, resumeHeadline, resumeSummary, skills } from "@/lib/resume-content";
+
 function escapePdfText(value: string) {
   return value
     .replace(/\\/g, "\\\\")
@@ -51,149 +53,45 @@ function buildResumePdf() {
     return y - lines.length * lineHeight;
   }
 
-  function bullet(y: number, lines: string[], size = 8.6, lineHeight = 10) {
-    text(54, y, size, "-", "F1", black);
-    lines.forEach((value, index) =>
-      text(66, y - index * lineHeight, size, value, "F1", black),
-    );
-    return y - lines.length * lineHeight;
+  function wrap(value: string, limit = 104) {
+    const lines: string[] = [];
+    for (const word of value.split(" ")) {
+      const last = lines.length - 1;
+      if (last < 0 || lines[last].length + word.length + 1 > limit) lines.push(word);
+      else lines[last] += " " + word;
+    }
+    return lines;
   }
 
-  function heading(y: number, value: string) {
-    text(50, y, 10.7, value.toUpperCase(), "F2", blue);
-    return y - 14;
+  function section(y: number, value: string) {
+    text(45, y, 10.5, value.toUpperCase(), "F2", blue);
+    line(45, y - 4, 567, y - 4);
+    return y - 18;
   }
 
-  text(190, 754, 19, "REBECCA AALAND", "F2", navy);
-  text(217, 735, 10.8, "Junior Frontend Developer", "F2", blue);
-  text(
-    123,
-    717,
-    8.8,
-    "Rochester, Minnesota  |  rebecca@rebeccaiaaland.com",
-    "F1",
-    gray,
-  );
-  text(
-    124,
-    703,
-    8.6,
-    "rebeccaiaaland.com  |  github.com/reaaland  |  linkedin.com/in/rebecca-aaland-494169411",
-    "F1",
-    gray,
-  );
-  line(50, 690, 562, 690, 0.7);
+  text(45, 750, 21, "Rebecca Aaland", "F2");
+  text(45, 732, 11.5, resumeHeadline, "F2", blue);
+  text(45, 715, 9.5, "Rochester, Minnesota   |   rebecca@rebeccaiaaland.com   |   rebeccaiaaland.com/portfolio", "F1", gray);
+  text(45, 702, 9.5, "github.com/reaaland   |   linkedin.com/in/rebecca-aaland-494169411   |   Open to remote work", "F1", gray);
+  let y = paragraph(680, wrap(resumeSummary), 9.6, 45, 12);
+  y = section(y - 9, "Professional experience");
+  for (const job of experience) {
+    text(45, y, 10, job.organization + "  /  " + job.title, "F2");
+    text(473, y, 9, job.dates, "F1", gray);
+    y = paragraph(y - 13, wrap(job.detail), 9.5, 45, 11.6) - 7;
+  }
+  y = section(y - 2, "Selected applications");
+  for (const project of projects) {
+    text(45, y, 10, project.title, "F2");
+    text(165, y, 9, "rebeccaiaaland.com" + project.path, "F1", gray);
+    y = paragraph(y - 13, wrap(project.detail), 9.5, 45, 11.6) - 7;
+  }
+  y = section(y - 2, "Skills");
+  y = paragraph(y, skills, 9.5, 45, 12);
+  y = section(y - 8, "Education and training");
+  paragraph(y, education, 9.5, 45, 12);
 
-  let y = 674;
-
-  y = heading(y, "Professional Summary");
-  y = paragraph(y, [
-    "Junior frontend developer who builds and ships responsive web applications from requirements through deployment.",
-    "Recent work includes a production React/Supabase application and a paid Skinstric Next.js/TypeScript internship.",
-    "Practical experience includes APIs, authentication, databases, payments, testing, debugging, responsive design,",
-    "technical writing, teaching, and small-business ownership.",
-  ]);
-  y -= 3;
-
-  y = heading(y, "Technical Skills");
-  y = paragraph(y, [
-    "JavaScript | TypeScript | React | Next.js | HTML5 | CSS3 | Tailwind CSS | React Router | Redux Toolkit",
-    "REST APIs | Axios | Supabase | PostgreSQL | Firebase | Firestore | Stripe",
-    "Git | GitHub | Vercel | Vite | Figma | Responsive Design | Accessibility | Functional Testing",
-  ], 8.45, 50, 9.8);
-  y -= 3;
-
-  y = heading(y, "Selected Development Projects");
-
-  text(50, y, 9.9, "Pet-care Membership Platform", "F2", navy);
-  text(390, y, 8.3, "React / Supabase / Stripe", "F1", gray);
-  y -= 12;
-  y = bullet(y, [
-    "Identified the need for a direct local pet-care membership product, mapped the core user flows, and built and",
-    "launched a responsive React application with Supabase/PostgreSQL, Stripe, and Vercel.",
-  ]);
-  y -= 1;
-  y = bullet(y, [
-    "Implemented authentication, role-based profiles, protected directories, messaging, privacy controls, and payment",
-    "workflows; tested failures across the interface, data layer, and third-party services and verified fixes before release.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.9, "Skinstric - Paid Frontend Internship", "F2", navy);
-  text(423, y, 8.3, "Next.js / TypeScript", "F1", gray);
-  y -= 12;
-  y = bullet(y, [
-    "Turned supplied Figma designs and API requirements into a responsive skin-analysis flow with validated intake,",
-    "camera/gallery capture, Base64 conversion, browser permissions, editable results, responsive testing, and",
-    "Vercel deployment.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.9, "Ultraverse NFT Marketplace", "F2", navy);
-  text(426, y, 8.3, "React / API Project", "F1", gray);
-  y -= 12;
-  y = bullet(y, [
-    "Built reusable API-driven marketplace views with loading skeletons, responsive carousels, countdown timers,",
-    "sorting/filtering, incremental loading, and React Router navigation for a complete responsive browsing experience.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.9, "Summarist", "F2", navy);
-  text(423, y, 8.3, "Next.js / Firebase Project", "F1", gray);
-  y -= 12;
-  y = bullet(y, [
-    "Completed a multi-route book-summary application with Firebase Authentication, Firestore persistence, Redux Toolkit",
-    "state, debounced search, protected and premium states, dynamic routes, and an audio player.",
-  ]);
-  y -= 4;
-
-  y = heading(y, "Professional Experience");
-
-  text(50, y, 9.9, "Frontend Developer Intern - Skinstric", "F2", navy);
-  text(495, y, 8.3, "2026", "F1", gray);
-  y -= 12;
-  y = bullet(y, [
-    "Completed a paid frontend internship by carrying Skinstric from supplied requirements and designs through",
-    "implementation, Git/GitHub workflow, testing, debugging, and deployment.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.2, "Founder & Owner - Aaland Web Design & Business Solutions", "F2", navy);
-  y -= 11;
-  text(50, y, 8.3, "2023-Present", "F1", gray);
-  y -= 11;
-  y = bullet(y, [
-    "Built an independent pet-service business with approximately 95% repeat business, then transitioned the company",
-    "into web design, website support, technical writing, and practical business solutions.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.9, "Science Teacher", "F2", navy);
-  y -= 11;
-  text(50, y, 8.1, "Phoenix, AZ 2006-2010 | Adrian, MN 2012-2015 | Rochester, MN 2015-2023", "F1", gray);
-  y -= 11;
-  y = bullet(y, [
-    "Created curriculum and training materials, explained complex concepts to varied audiences, managed concurrent",
-    "priorities, and adapted instruction based on feedback and outcomes.",
-  ]);
-  y -= 3;
-
-  text(50, y, 9.9, "Earlier Technical Experience", "F2", navy);
-  y -= 12;
-  y = bullet(y, [
-    "Earlier technical writing, document-control, and Tier 1 internet support roles built strong documentation,",
-    "communication, and troubleshooting skills.",
-  ]);
-  y -= 4;
-
-  y = heading(y, "Education");
-  text(50, y, 8.9, "Frontend Simplified | Frontend Development Program - Completed July 2026", "F2", navy);
-  y -= 11;
-  text(50, y, 8.7, "B.S., Elementary Education, Summa Cum Laude - St. Cloud State University");
-  y -= 10;
-  text(50, y, 8.7, "M.S., Women's Studies; B.S., Sociology & Women's Studies - Minnesota State University, Mankato");
-
-  const stream = `${commands.join("\n")}\n`;
+  const stream = `${commands.join("\n")}\n`.replace(/[^\x20-\x7e\n]/g, "?");
   const objects: string[] = [];
   objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
   objects[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
@@ -226,8 +124,8 @@ export function GET() {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition":
-        'inline; filename="Rebecca_Aaland_Frontend_Developer_STAR_Resume.pdf"',
-      "Cache-Control": "public, max-age=86400",
+        'inline; filename="Rebecca_Aaland_Resume.pdf"',
+      "Cache-Control": "public, max-age=0, must-revalidate",
       "X-Robots-Tag": "noindex, noarchive",
     },
   });
