@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export function PortfolioHeader() {
+export function PortfolioHeader({ showResume = false }: { showResume?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -87,9 +87,11 @@ export function PortfolioHeader() {
           Portfolio
         </Link>
 
-        <Link href="/resume" onClick={() => setMenuOpen(false)}>
-          Résumé
-        </Link>
+        {showResume && (
+          <Link href="/resume" onClick={() => setMenuOpen(false)}>
+            Résumé
+          </Link>
+        )}
 
         <div className="mobile-theme-row">
           <ThemeToggle />

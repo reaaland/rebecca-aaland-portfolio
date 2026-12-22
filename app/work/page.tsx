@@ -94,11 +94,11 @@ export default function WorkPage() {
         </section>
 
         <section className="plain-cta shell" data-reveal>
-          <p className="eyebrow">Looking for development work?</p>
-          <h2>The technical portfolio is still here.</h2>
+          <p className="eyebrow">Developer portfolio</p>
+          <h2>Interested in web applications?</h2>
           <p>
-            My developer portfolio includes client work, product development,
-            internship work, React and Next.js projects, and my résumé.
+            See how I built private member access for Woven Ties and how I’m
+            developing an invoicing dashboard for Aaland Ledger.
           </p>
           <Link className="button button-dark" href="/portfolio">
             View developer portfolio ↗

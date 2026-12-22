@@ -145,7 +145,7 @@ export default function Home() {
   return (
     <>
       <ExperienceIntro />
-      <PortfolioHeader />
+      <PortfolioHeader showResume />
 
       <main id="main-content" className="developer-portfolio">
         <section className="hero shell" aria-labelledby="hero-title">
@@ -470,9 +470,9 @@ export default function Home() {
               <Link className="button button-primary" href="/contact">
                 Contact me <Arrow />
               </Link>
-              <Link className="button button-secondary" href="/resume">
-                View résumé
-              </Link>
+              <a className="button button-secondary" href="/resume.pdf" download="Rebecca_Aaland_Resume.pdf">
+                Download résumé (PDF)
+              </a>
             </div>
           </div>
         </section>

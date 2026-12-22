@@ -196,10 +196,7 @@ export default function WritingSamplesPage() {
           <h2>Explore my experience and other work.</h2>
           <div className="hero-actions">
             <Link className="button button-dark" href="/portfolio">
-              Back to portfolio ↗
-            </Link>
-            <Link className="button button-secondary" href="/resume">
-              View résumé
+              View portfolio ↗
             </Link>
           </div>
         </section>

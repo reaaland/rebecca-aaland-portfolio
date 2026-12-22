@@ -64,9 +64,8 @@ export default function AboutPage() {
           <p className="eyebrow">Two sides of the work</p>
           <h2>Looking for my broader experience?</h2>
           <p>
-            The business site stays focused on clients. My technical portfolio
-            includes development work and writing samples, with a résumé
-            available for employers and contract opportunities.
+            Explore my portfolio for web applications and technical writing
+            samples, or see websites I’ve built for clients.
           </p>
           <div className="hero-actions">
             <Link className="button button-dark" href="/portfolio">
